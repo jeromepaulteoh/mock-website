@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizFile+ - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal:#1e6070;--teal-light:#2c7a87;--orange:#c95200;
+  --bg:#f0ede8;--white:#fff;--gray-border:#ddd;--gray-text:#666;--dark:#2a2a2a;
+  --banner-bg:#5c4728;--font:'IBM Plex Sans',Arial,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:14px;}
+
+/* ANNOUNCEMENT BANNER */
+.ann-banner{background:var(--banner-bg);color:#e8e0d0;padding:14px 50px;font-size:12.5px;line-height:1.6;position:relative;}
+.ann-banner b{display:block;font-size:13px;margin-bottom:8px;}
+.ann-banner ol{padding-left:20px;}
+.ann-banner ol li{margin-bottom:5px;}
+.ann-banner .scam{margin-top:10px;font-size:12px;}
+.ann-banner .scam a{color:#9ecaee;}
+.ann-close{position:absolute;top:10px;right:18px;background:none;border:none;color:#bbb;font-size:20px;cursor:pointer;line-height:1;}
+
+/* SITE HEADER */
+.site-hdr{background:#fff;padding:11px 50px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e5e5;}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;}
+.logo-txt{font-size:21px;font-weight:700;font-style:italic;}
+.logo-txt .biz{color:var(--orange);}
+.logo-txt .plus{color:#333;font-style:normal;}
+.logo-sub{font-size:11px;color:#777;}
+.hdr-acts{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--teal);}
+.hdr-acts span{cursor:pointer;}
+
+/* NAV BAR */
+.nav{background:var(--teal);display:flex;align-items:center;padding:0 50px;}
+.nav-it{padding:11px 13px;font-size:13px;color:#fff;cursor:pointer;white-space:nowrap;}
+.nav-it:hover{background:rgba(255,255,255,0.12);}
+.nav-sep-v{color:rgba(255,255,255,0.3);padding:0 4px;font-size:16px;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#fff6e8 0%,#feecd0 45%,#fde3b5 100%);padding:50px 50px 65px;position:relative;overflow:hidden;}
+.hero-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.hero h1{font-size:34px;font-weight:700;color:var(--dark);margin-bottom:9px;}
+.hero p{font-size:15px;color:#555;}
+.hero-img{font-size:90px;opacity:0.85;}
+
+/* SEARCH CARD */
+.srch-card{max-width:680px;margin:-28px auto 25px;background:#fff;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,0.11);padding:20px 24px;position:relative;z-index:2;}
+.srch-tabs{display:flex;border-bottom:1px solid #eee;margin-bottom:13px;}
+.srch-tab{padding:7px 17px;font-size:13px;color:#999;cursor:pointer;border-bottom:2.5px solid transparent;}
+.srch-tab.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600;}
+.srch-row{display:flex;gap:8px;}
+.srch-in{flex:1;padding:11px 13px;border:1px solid #ccc;border-radius:5px;font-size:14px;font-family:inherit;}
+.srch-in:focus{outline:none;border-color:var(--teal);}
+.srch-btn{padding:11px 15px;background:var(--teal);border:none;border-radius:5px;color:#fff;cursor:pointer;font-size:15px;}
+.srch-disc{font-size:11px;color:#bbb;margin-top:7px;}
+.srch-disc a{color:var(--teal-light);}
+
+/* POPULAR SECTION */
+.pop-wrap{max-width:860px;margin:0 auto 25px;padding:0 50px;}
+.pop-sec{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.06);padding:26px 28px;margin-bottom:18px;}
+.pop-title{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:18px;}
+.pop-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.pop-col h3{font-size:13.5px;font-weight:700;color:var(--dark);margin-bottom:11px;}
+.pop-lnk{display:flex;align-items:flex-start;gap:7px;color:var(--teal-light);text-decoration:none;font-size:13px;margin-bottom:9px;line-height:1.4;cursor:pointer;}
+.pop-lnk:hover{text-decoration:underline;}
+.pop-lnk .li{font-size:12px;flex-shrink:0;margin-top:1px;}
+.pop-lnk.start{color:var(--orange) !important;font-weight:600;font-size:13.5px !important;}
+.bot-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+
+/* FOOTER */
+.footer{background:#2a2a2a;color:#bbb;padding:28px 50px 14px;margin-top:35px;}
+.ft-main{display:flex;justify-content:center;align-items:flex-start;gap:65px;padding-bottom:18px;}
+.ft-acra .acra-logo{font-size:18px;font-weight:900;letter-spacing:2px;color:#aaa;border:2px solid #666;display:inline-block;padding:4px 9px;margin-bottom:4px;}
+.ft-acra .acra-name{font-size:10px;color:#888;max-width:130px;line-height:1.4;text-align:center;}
+.ft-lnks{display:flex;gap:45px;}
+.ft-col a{display:flex;align-items:center;gap:6px;color:#bbb;text-decoration:none;font-size:13px;margin-bottom:9px;cursor:pointer;}
+.ft-col a:hover{color:#fff;}
+.ft-bot{border-top:1px solid #444;padding-top:11px;display:flex;justify-content:space-between;font-size:11.5px;color:#777;}
+.ft-bot-lnks{display:flex;gap:18px;}
+.ft-bot-lnks a{color:#777;text-decoration:none;cursor:pointer;}
+.ft-bot-lnks a:hover{color:#aaa;}
+
+/* CHAT */
+.chat-widget{position:fixed;bottom:22px;right:22px;z-index:999;}
+.chat-bubble{background:#d35400;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.3);}
+.chat-tooltip{background:#fff;border:1px solid #eee;border-radius:8px;padding:8px 12px;font-size:12px;color:#333;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);white-space:nowrap;position:relative;}
+.chat-tooltip::after{content:'';position:absolute;bottom:-5px;right:16px;width:10px;height:10px;background:#fff;border-right:1px solid #eee;border-bottom:1px solid #eee;transform:rotate(45deg);}
+</style>
+</head>
+<body>
+
+<div id="ann-banner" class="ann-banner">
+  <button class="ann-close" onclick="document.getElementById('ann-banner').style.display='none'">✕</button>
+  <b>Bizfile updates</b>
+  <ol>
+    <li>[New] Simplified Free Business Profile Download Process — Starting 27 March 2026, your free Business Profile will be sent as an attachment to your Bizfile inbox within 15 minutes of successful filing. Simply download it directly from the notification. Eligibility remains unchanged.</li>
+    <li>Selected e-services in Bizfile will be unavailable on 28 Mar 2026 (Sat), from 2.30pm to 8.30pm due to scheduled maintenance of the VCC portal. We apologise for the inconvenience caused.</li>
+    <li>ACRA would like to alert the public to beware of reported scam emails. <a href="#">Read more here.</a></li>
+  </ol>
+  <div class="scam">Government officials will NEVER ask you to transfer money or disclose bank log-in details over a phone call. Call the 24/7 ScamShield Helpline at 1799 if you are unsure if something is a scam. For more information on how to protect yourself against scams, <a href="#">please visit the ScamShield website</a>.</div>
+</div>
+
+<div class="site-hdr">
+  <a class="logo-wrap" href="index.html">
+    <div class="logo-txt"><span class="biz">bizfile</span><span class="plus">+</span></div>
+    <div class="logo-sub">Making Singapore the best place for business</div>
+  </a>
+  <div class="hdr-acts">
+    <span>👤 Account ▾</span>
+    <span>✉</span>
+    <span>🛒</span>
+    <span style="color:#ddd;">|</span>
+    <span>→ Logout</span>
+    <span>🔍</span>
+  </div>
+</div>
+
+<div class="nav">
+  <span class="nav-it">Register ▾</span>
+  <span class="nav-it">Manage ▾</span>
+  <span class="nav-it">Annual filing ▾</span>
+  <span class="nav-it">Deregister ▾</span>
+  <span class="nav-it">Others ▾</span>
+  <span class="nav-sep-v">|</span>
+  <span class="nav-it">Buy information ▾</span>
+  <span class="nav-it">Subscribe APIs ▾</span>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Welcome to Bizfile</h1>
+      <p>Your one-stop digital service portal for business registration, filing and information</p>
+    </div>
+    <div class="hero-img">🖥️</div>
+  </div>
+</div>
+
+<div class="srch-card">
+  <div class="srch-tabs">
+    <div class="srch-tab active">Entity</div>
+    <div class="srch-tab">Industry</div>
+    <div class="srch-tab">People</div>
+    <div class="srch-tab">Reserved name</div>
+  </div>
+  <div class="srch-row">
+    <input type="text" class="srch-in" placeholder="Enter entity name or UEN to begin search">
+    <button class="srch-btn">🔍</button>
+  </div>
+  <div class="srch-disc">This site is protected by reCAPTCHA and the Google <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply.</div>
+</div>
+
+<div class="pop-wrap">
+  <div class="pop-sec">
+    <div class="pop-title">Popular</div>
+    <div class="pop-grid">
+      <div class="pop-col">
+        <h3>Register</h3>
+        <a class="pop-lnk"><span class="li">🏢</span> Apply for new business entity name</a>
+        <a class="pop-lnk"><span class="li">📋</span> Register new business entity</a>
+        <a class="pop-lnk"><span class="li">🔧</span> Register as corporate service provider</a>
+        <a class="pop-lnk start" href="intermediary.html" style="margin-top:5px;"><span class="li">→</span> General Lodgement</a>
+      </div>
+      <div class="pop-col">
+        <h3>Manage</h3>
+        <a class="pop-lnk"><span class="li">✏️</span> Update entity information</a>
+        <a class="pop-lnk"><span class="li">🔄</span> Renew business registration</a>
+        <a class="pop-lnk"><span class="li">👥</span> Appoint/Withdraw position holder</a>
+      </div>
+      <div class="pop-col">
+        <h3>Annual filing</h3>
+        <a class="pop-lnk"><span class="li">📄</span> File annual returns</a>
+        <a class="pop-lnk"><span class="li">💼</span> Apply for exemption from financial statement requirements</a>
+        <a class="pop-lnk"><span class="li">📊</span> BizFinx</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bot-grid">
+    <div class="pop-sec" style="margin:0">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:11px;">Buy information</h3>
+      <a class="pop-lnk"><span class="li">📄</span> Business Profile</a>
+      <a class="pop-lnk"><span class="li">🔍</span> Entity Information Query</a>
+    </div>
+    <div class="pop-sec" style="margin:0">
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:11px;">Download and authenticate</h3>
+      <a class="pop-lnk"><span class="li">⬇️</span> Download business information product</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft-main">
+    <div class="ft-acra">
+      <div class="acra-logo">ACRA</div>
+      <div class="acra-name">Accounting and Corporate Regulatory Authority</div>
+    </div>
+    <div class="ft-lnks">
+      <div class="ft-col"><a>ℹ About Us</a><a>💬 Feedback</a></div>
+      <div class="ft-col"><a>📰 News Room</a><a>📞 Contact Us</a></div>
+      <div class="ft-col"><a>📖 Guides</a></div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-bot-lnks"><a>Report vulnerability</a><a>Privacy statement</a><a>Terms of use</a><a>Sitemap</a></div>
+    <div>© 2026 Government of Singapore &nbsp;|&nbsp; Last updated on 17 Mar 2026</div>
+  </div>
+</div>
+
+<div class="chat-widget">
+  <div class="chat-tooltip">Click here to chat with me.</div>
+  <div class="chat-bubble">😊</div>
+</div>
+
+<script>
+document.querySelectorAll('.srch-tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.srch-tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

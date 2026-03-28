@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizFile+ - Other General Lodgement</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal:#1e6070;--teal-light:#2c7a87;--orange:#c95200;
+  --bg:#f0ede8;--white:#fff;--gray-border:#ddd;--gray-text:#666;--dark:#2a2a2a;
+  --banner-bg:#5c4728;--blue-info:#3b8bc7;--font:'IBM Plex Sans',Arial,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--dark);font-size:14px;}
+
+.ann-banner{background:var(--banner-bg);color:#e8e0d0;padding:14px 50px;font-size:12.5px;line-height:1.6;position:relative;}
+.ann-banner b{display:block;font-size:13px;margin-bottom:8px;}
+.ann-banner ol{padding-left:20px;}
+.ann-banner ol li{margin-bottom:5px;}
+.ann-banner .scam{margin-top:10px;font-size:12px;}
+.ann-banner .scam a{color:#9ecaee;}
+.ann-close{position:absolute;top:10px;right:18px;background:none;border:none;color:#bbb;font-size:20px;cursor:pointer;line-height:1;}
+
+.site-hdr{background:#fff;padding:11px 50px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e5e5;}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-txt{font-size:21px;font-weight:700;font-style:italic;}
+.logo-txt .biz{color:var(--orange);}
+.logo-txt .plus{color:#333;font-style:normal;}
+.logo-sub{font-size:11px;color:#777;}
+.hdr-acts{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--teal);}
+.hdr-acts span{cursor:pointer;}
+
+.nav{background:var(--teal);display:flex;align-items:center;padding:0 50px;}
+.nav-it{padding:11px 13px;font-size:13px;color:#fff;cursor:pointer;white-space:nowrap;}
+.nav-it:hover{background:rgba(255,255,255,0.12);}
+.nav-sep-v{color:rgba(255,255,255,0.3);padding:0 4px;font-size:16px;}
+
+.bc{padding:11px 50px;font-size:13px;color:#999;}
+.bc a{color:var(--teal-light);text-decoration:none;cursor:pointer;}
+.bc a:hover{text-decoration:underline;}
+.bc .arr{margin:0 6px;font-size:11px;}
+
+.pg-title{padding:6px 50px 18px;font-size:26px;font-weight:700;color:var(--dark);line-height:1.2;}
+
+.cont{padding:16px 50px 40px;}
+
+.card{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.07);margin-bottom:20px;overflow:hidden;}
+.card-body{padding:28px 32px 32px;}
+
+.folder-hdr{background:linear-gradient(90deg,#f09020 0%,#e07818 55%,#c86010 100%);height:38px;position:relative;}
+.folder-hdr::after{content:'';position:absolute;right:0;top:0;bottom:0;width:35%;background:linear-gradient(135deg,transparent 0%,transparent 38%,var(--bg) 40%);}
+
+.sec-title{font-size:15px;font-weight:600;color:var(--dark);margin:20px 0 11px;padding-bottom:8px;border-bottom:1px solid #eee;}
+.sec-title:first-child{margin-top:0;}
+.sec-divider{height:1px;background:#f0f0f0;margin:18px 0;}
+.intro-txt{font-size:13.5px;color:#555;line-height:1.65;}
+
+.htf-step{display:flex;gap:13px;margin-bottom:13px;align-items:flex-start;}
+.htf-num{width:26px;height:26px;border-radius:50%;background:#333;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.htf-body{font-size:13.5px;color:#333;line-height:1.55;flex:1;}
+.htf-body strong{font-weight:600;}
+.htf-body ul{padding-left:15px;margin-top:6px;color:#555;}
+.htf-body ul li{margin-bottom:4px;font-size:13px;}
+.htf-body a{color:var(--teal-light);}
+
+.ur-box{border:1.5px solid var(--blue-info);border-radius:6px;padding:16px 18px;background:#f0f7ff;margin-top:10px;}
+.ur-head{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#1a5c8a;margin-bottom:10px;}
+.ur-icon{width:20px;height:20px;border-radius:50%;background:var(--blue-info);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ur-list{padding-left:17px;}
+.ur-list li{font-size:12.5px;color:#444;margin-bottom:6px;line-height:1.55;}
+
+/* ACCORDION */
+.acc-card{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.07);padding:22px 28px;margin-bottom:18px;}
+.acc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;}
+.acc-main-lbl{font-size:15px;font-weight:600;color:var(--dark);}
+.acc-ctrls{display:flex;gap:8px;font-size:12.5px;}
+.acc-ctrls a{color:var(--teal-light);text-decoration:none;cursor:pointer;}
+.acc-ctrls a:hover{text-decoration:underline;}
+.acc-ctrls .pipe{color:#ccc;}
+.acc-item{border:1px solid #e2e2e2;border-radius:5px;margin-bottom:5px;overflow:hidden;}
+.acc-hdr{padding:11px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:13.5px;color:var(--teal-light);font-weight:500;background:#fff;user-select:none;}
+.acc-hdr:hover{background:#f4f9fb;}
+.acc-hdr.open{background:#edf5f7;}
+.acc-arr{font-size:11px;color:#888;transition:transform 0.2s;}
+.acc-arr.open{transform:rotate(180deg);}
+.acc-body{display:none;border-top:1px solid #eee;background:#fafafa;}
+.acc-body.open{display:block;}
+.acc-sub{padding:9px 14px 9px 26px;font-size:13px;color:#444;border-bottom:1px solid #f2f2f2;cursor:pointer;}
+.acc-sub:last-child{border-bottom:none;}
+.acc-sub:hover{background:#edf5f7;color:var(--teal);}
+
+/* DROPDOWN */
+.dd-card{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.07);padding:22px 28px;margin-bottom:18px;}
+.dd-lbl{font-size:13.5px;color:#333;margin-bottom:9px;}
+.dd-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.type-sel{min-width:310px;max-width:440px;padding:10px 32px 10px 11px;border:1px solid #ccc;border-radius:5px;font-size:14px;background:#fff;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;font-family:inherit;}
+.type-sel:focus{outline:none;border-color:var(--teal);}
+.ret-btn{padding:10px 18px;border-radius:5px;font-size:13.5px;cursor:not-allowed;border:none;background:#ccc;color:#fff;font-weight:500;font-family:inherit;transition:background 0.2s;}
+.ret-btn.on{background:var(--teal);cursor:pointer;}
+.ret-btn.on:hover{background:#164d5c;}
+
+.footer{background:#2a2a2a;color:#bbb;padding:28px 50px 14px;margin-top:35px;}
+.ft-main{display:flex;justify-content:center;align-items:flex-start;gap:65px;padding-bottom:18px;}
+.ft-acra .acra-logo{font-size:18px;font-weight:900;letter-spacing:2px;color:#aaa;border:2px solid #666;display:inline-block;padding:4px 9px;margin-bottom:4px;}
+.ft-acra .acra-name{font-size:10px;color:#888;max-width:130px;line-height:1.4;text-align:center;}
+.ft-lnks{display:flex;gap:45px;}
+.ft-col a{display:flex;align-items:center;gap:6px;color:#bbb;text-decoration:none;font-size:13px;margin-bottom:9px;cursor:pointer;}
+.ft-col a:hover{color:#fff;}
+.ft-bot{border-top:1px solid #444;padding-top:11px;display:flex;justify-content:space-between;font-size:11.5px;color:#777;}
+.ft-bot-lnks{display:flex;gap:18px;}
+.ft-bot-lnks a{color:#777;text-decoration:none;cursor:pointer;}
+
+.chat-widget{position:fixed;bottom:22px;right:22px;z-index:999;}
+.chat-bubble{background:#d35400;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.3);}
+.chat-tooltip{background:#fff;border:1px solid #eee;border-radius:8px;padding:8px 12px;font-size:12px;color:#333;margin-bottom:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);white-space:nowrap;position:relative;}
+.chat-tooltip::after{content:'';position:absolute;bottom:-5px;right:16px;width:10px;height:10px;background:#fff;border-right:1px solid #eee;border-bottom:1px solid #eee;transform:rotate(45deg);}
+</style>
+</head>
+<body>
+
+<div id="ann-banner" class="ann-banner">
+  <button class="ann-close" onclick="document.getElementById('ann-banner').style.display='none'">✕</button>
+  <b>Bizfile updates</b>
+  <ol>
+    <li>[New] Simplified Free Business Profile Download Process — Starting 27 March 2026, your free Business Profile will be sent as an attachment to your Bizfile inbox within 15 minutes of successful filing. Simply download it directly from the notification. Eligibility remains unchanged.</li>
+    <li>Selected e-services in Bizfile will be unavailable on 28 Mar 2026 (Sat), from 2.30pm to 8.30pm due to scheduled maintenance of the VCC portal. We apologise for the inconvenience caused.</li>
+    <li>ACRA would like to alert the public to beware of reported scam emails. <a href="#">Read more here.</a></li>
+  </ol>
+  <div class="scam">Government officials will NEVER ask you to transfer money or disclose bank log-in details over a phone call. Call the 24/7 ScamShield Helpline at 1799 if you are unsure if something is a scam. <a href="#">Please visit the ScamShield website</a>.</div>
+</div>
+
+<div class="site-hdr">
+  <a class="logo-wrap" href="index.html">
+    <div class="logo-txt"><span class="biz">bizfile</span><span class="plus">+</span></div>
+    <div class="logo-sub">Making Singapore the best place for business</div>
+  </a>
+  <div class="hdr-acts">
+    <span>👤 Account ▾</span><span>✉</span><span>🛒</span>
+    <span style="color:#ddd;">|</span><span>→ Logout</span><span>🔍</span>
+  </div>
+</div>
+
+<div class="nav">
+  <span class="nav-it">Register ▾</span><span class="nav-it">Manage ▾</span>
+  <span class="nav-it">Annual filing ▾</span><span class="nav-it">Deregister ▾</span>
+  <span class="nav-it">Others ▾</span><span class="nav-sep-v">|</span>
+  <span class="nav-it">Buy information ▾</span><span class="nav-it">Subscribe APIs ▾</span>
+</div>
+
+<div class="bc">
+  <a href="index.html">Home</a>
+  <span class="arr">›</span>
+  <span>General lodgement</span>
+</div>
+
+<div class="pg-title">Other general lodgement</div>
+
+<div class="cont">
+
+  <!-- Intro card with folder header -->
+  <div class="card">
+    <div class="folder-hdr"></div>
+    <div class="card-body">
+      <div class="sec-title" style="margin-top:0;">Introduction</div>
+      <p class="intro-txt">This service allows you to submit transactions and applications not available through standard Bizfile eServices.</p>
+
+      <div class="sec-divider"></div>
+
+      <div class="sec-title">How to file</div>
+      <div class="htf-step">
+        <div class="htf-num">1</div>
+        <div class="htf-body">Select a transaction or application from the dropdown list below.</div>
+      </div>
+      <div class="htf-step">
+        <div class="htf-num">2</div>
+        <div class="htf-body">If your specific transaction is not listed, select "Other general lodgement".</div>
+      </div>
+      <div class="htf-step">
+        <div class="htf-num">3</div>
+        <div class="htf-body"><strong>Some submissions may require the completion of downloadable PDF forms.</strong> Download the form, complete and upload the form as part of your submission.</div>
+      </div>
+      <div class="htf-step">
+        <div class="htf-num">4</div>
+        <div class="htf-body">
+          <strong>After submission, our officers will review and process your transaction or application. We will notify you if payment is required.</strong>
+          <ul>
+            <li>Please note that changes to your transaction information may be updated in the system before final approval of the transaction is complete.</li>
+            <li>Upon successful submission, you may view the status of your application under 'My Transactions'. Please refer to the eGuide below for instructions on how to view the status of your filed transactions.</li>
+            <li><a href="#">Guide to accessing My Transactions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ur-box">
+        <div class="ur-head"><div class="ur-icon">i</div> Useful reminders</div>
+        <ul class="ur-list">
+          <li>Complete all fields in the PDF form accurately and fully. Type the required information directly into the form, as handwritten submissions are not accepted. Ensure all information is correct and complete to avoid processing delays.</li>
+          <li>Use the Download icon to access the fillable PDF forms. The PDF form is designed to capture data as you type. Do not use the Print icon as this will result in data loss and may require re-submission.</li>
+          <li>Please note that information and attachments filed in the transactions or applications will be updated and available as information products for public purchase, once the transaction has been approved.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordion -->
+  <div class="acc-card">
+    <div class="acc-top">
+      <div class="acc-main-lbl">Type of lodgement</div>
+      <div class="acc-ctrls">
+        <a onclick="expandAll()">▾ Expand all</a>
+        <span class="pipe">|</span>
+        <a onclick="collapseAll()">▴ Collapse all</a>
+      </div>
+    </div>
+    <div id="acc-list"></div>
+  </div>
+
+  <!-- Dropdown -->
+  <div class="dd-card">
+    <div class="dd-lbl">Please select general lodgement type to proceed</div>
+    <div class="dd-row">
+      <select id="type-sel" class="type-sel" onchange="onSelChange()">
+        <option value="">Please select</option>
+      </select>
+      <button id="ret-btn" class="ret-btn" onclick="doRetrieve()">Retrieve information</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="ft-main">
+    <div class="ft-acra"><div class="acra-logo">ACRA</div><div class="acra-name">Accounting and Corporate Regulatory Authority</div></div>
+    <div class="ft-lnks">
+      <div class="ft-col"><a>ℹ About Us</a><a>💬 Feedback</a></div>
+      <div class="ft-col"><a>📰 News Room</a><a>📞 Contact Us</a></div>
+      <div class="ft-col"><a>📖 Guides</a></div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-bot-lnks"><a>Report vulnerability</a><a>Privacy statement</a><a>Terms of use</a><a>Sitemap</a></div>
+    <div>© 2026 Government of Singapore &nbsp;|&nbsp; Last updated on 17 Mar 2026</div>
+  </div>
+</div>
+
+<div class="chat-widget">
+  <div class="chat-tooltip">Click here to chat with me.</div>
+  <div class="chat-bubble">😊</div>
+</div>
+
+<script>
+const ACC_DATA = [
+  {title:'Annual filing',items:['File annual returns','Apply for exemption from financial statement requirements','File directors statement','Submit notification of inability to file']},
+  {title:'Approved liquidator',items:['Withdraw from being an approved liquidator','Update information of approved liquidators','Update registered qualified individual information']},
+  {title:'Corporate service provider',items:['Register as corporate service provider','Renew registration as corporate service provider','Update corporate service provider information','Withdraw registration as CSP']},
+  {title:'Deregister',items:['Apply for striking off','Withdraw application for striking off','Apply for restoration to register']},
+  {title:'Group of companies',items:['Apply for group relief arrangement','Update group of companies information','Terminate group relief arrangement']},
+  {title:'Manage',items:['Update entity information','Update entity registered address','Appoint/Withdraw position holder','Update particulars of position holder']},
+  {title:'Others',items:['Other general lodgement']},
+  {title:'Public accountant and accounting entity',items:['Register as public accountant','Update public accountant information','Apply for approval as accounting entity','Notify cessation as accounting entity']},
+  {title:'Register',items:['Apply for new business entity name','Register new business entity','Register as limited liability partnership','Register branch of foreign company']},
+  {title:'Simplified Insolvency Programme 1.0 (For Official Receiver only)',items:['Submit simplified insolvency document','File notice of completion']},
+  {title:'Simplified Insolvency Programme 2.0 (For Insolvency Practitioners)',items:['Submit insolvency practitioner application','File proof of debt','Submit remuneration statement']}
+];
+
+function buildAcc(){
+  const list = document.getElementById('acc-list');
+  const sel  = document.getElementById('type-sel');
+  ACC_DATA.forEach((cat, i) => {
+    const el = document.createElement('div');
+    el.className = 'acc-item';
+    el.innerHTML = `
+      <div class="acc-hdr" id="ah${i}" onclick="tAcc(${i})">
+        <span>${cat.title}</span>
+        <span class="acc-arr" id="aa${i}">▼</span>
+      </div>
+      <div class="acc-body" id="ab${i}">
+        ${cat.items.map(it => `<div class="acc-sub" onclick="pickAcc('${it.replace(/'/g,"\\'")}', event)">${it}</div>`).join('')}
+      </div>`;
+    list.appendChild(el);
+
+    const og = document.createElement('optgroup');
+    og.label = cat.title;
+    cat.items.forEach(it => {
+      const op = document.createElement('option');
+      op.value = it; op.textContent = it;
+      og.appendChild(op);
+    });
+    sel.appendChild(og);
+  });
+}
+
+function tAcc(i){
+  const b = document.getElementById('ab'+i);
+  const h = document.getElementById('ah'+i);
+  const a = document.getElementById('aa'+i);
+  const open = b.classList.contains('open');
+  b.classList.toggle('open', !open);
+  h.classList.toggle('open', !open);
+  a.classList.toggle('open', !open);
+}
+
+function expandAll(){
+  ACC_DATA.forEach((_,i)=>{
+    document.getElementById('ab'+i).classList.add('open');
+    document.getElementById('ah'+i).classList.add('open');
+    document.getElementById('aa'+i).classList.add('open');
+  });
+}
+function collapseAll(){
+  ACC_DATA.forEach((_,i)=>{
+    document.getElementById('ab'+i).classList.remove('open');
+    document.getElementById('ah'+i).classList.remove('open');
+    document.getElementById('aa'+i).classList.remove('open');
+  });
+}
+
+function pickAcc(item, e){
+  e.stopPropagation();
+  document.getElementById('type-sel').value = item;
+  onSelChange();
+  document.querySelector('.dd-card').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function onSelChange(){
+  const v = document.getElementById('type-sel').value;
+  document.getElementById('ret-btn').classList.toggle('on', v !== '');
+}
+
+function doRetrieve(){
+  const v = document.getElementById('type-sel').value;
+  if(!v) return;
+  sessionStorage.setItem('lodgement_type', v);
+  window.location.href = 'form.html';
+}
+
+buildAcc();
+</script>
+</body>
+</html>
